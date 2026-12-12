@@ -1,7 +1,9 @@
-package com.marketplace.microservice1;
+package com.marketplace.microservice1.repository;
 
 import org.springframework.data.mongodb.repository.ReactiveMongoRepository;
 import org.springframework.stereotype.Repository;
+
+import com.marketplace.microservice1.model.Product;
 
 /*
  * Eskim Trilles - 301434046

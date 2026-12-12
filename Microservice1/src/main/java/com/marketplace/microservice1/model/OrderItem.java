@@ -1,4 +1,4 @@
-package com.marketplace.microservice1;
+package com.marketplace.microservice1.model;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -17,6 +17,8 @@ public class OrderItem {
 
     @Min(value = 1, message = "Quantity must be at least 1")
     private int quantity;
+    
+    private double unitPrice;
 
     //default constructor
     public OrderItem() {
@@ -39,4 +41,11 @@ public class OrderItem {
 		this.quantity = quantity;
 	}
     
+	public double getUnitPrice() {
+	    return unitPrice;
+	}
+
+	public void setUnitPrice(double unitPrice) {
+	    this.unitPrice = unitPrice;
+	}
 }
