@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Home Page</title>
+</head>
+<body>
+<h1>Online Marketplace Management System</h1>
+<p>Welcome to the Online Marketplace Management System.</p>
+
+<div class="menu">
+    <h2>Management Menu</h2>
+
+    <a th:href="@{/sellers}">Manage Sellers</a>
+    <a th:href="@{/products}">Manage Products</a>
+    <a th:href="@{/customers}">Manage Customers</a>
+    <a th:href="@{/orders}">Manage Orders</a>
+</div>
+</body>
+</html>

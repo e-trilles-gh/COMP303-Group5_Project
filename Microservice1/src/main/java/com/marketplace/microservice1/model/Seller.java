@@ -1,4 +1,4 @@
-package com.marketplace.microservice1;
+package com.marketplace.microservice1.model;
 
 import java.time.LocalDate;
 
