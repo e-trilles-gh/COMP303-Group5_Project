@@ -1,14 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-
-import AuthProvider from './auth/AuthProvider'
-import AuthGuard from './auth/AuthGuard'
+import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <AuthProvider>
-      <AuthGuard />
-    </AuthProvider>
+    <App/>
   </StrictMode>,
 )

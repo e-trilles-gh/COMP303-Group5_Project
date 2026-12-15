@@ -1,13 +1,28 @@
-const API_BASE = 'http://192.168.214.10:8084/api'
-
-let authHeader = null
-
-export function setCredentials(username, password) {
-  authHeader = `Basic ${btoa(`${username}:${password}`)}`
-}
+const API_BASE = '/api'
 
 export function clearCredentials() {
-  authHeader = null
+  sessionStorage.removeItem('marketplaceCredentials')
+}
+
+async function login(username, password) {
+  const credentials = btoa(`${username}:${password}`)
+
+  const response = await fetch(`${API_BASE}/sellers`, {
+    method: 'GET',
+    headers: {
+      Authorization: `Basic ${credentials}`,
+    },
+  })
+
+  if (response.status === 401 || response.status === 403) {
+    throw new Error('Invalid username or password.')
+  }
+
+  if (!response.ok) {
+    throw new Error('Unable to connect to the server. Please try again.')
+  }
+
+  sessionStorage.setItem('marketplaceCredentials', credentials)
 }
 
 async function request(path, options = {}) {
@@ -16,13 +31,9 @@ async function request(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers: {
-<<<<<<< Updated upstream
-      ...(authHeader ? { Authorization: authHeader } : {}),
-=======
       ...(credentials
         ? { Authorization: `Basic ${credentials}` }
         : {}),
->>>>>>> Stashed changes
       ...(options.body ? { 'Content-Type': 'application/json' } : {}),
       ...options.headers,
     },
@@ -51,6 +62,8 @@ async function request(path, options = {}) {
 }
 
 export const api = {
+  login,
+
   sellers: {
     list: () => request('/sellers'),
     get: (id) => request(`/sellers/${id}`),
@@ -58,6 +71,7 @@ export const api = {
     update: (id, body) => request(`/sellers/${id}`, { method: 'PUT', body: JSON.stringify(body) }),
     delete: (id) => request(`/sellers/${id}`, { method: 'DELETE' }),
   },
+
   products: {
     list: () => request('/products'),
     get: (id) => request(`/products/${id}`),
@@ -66,6 +80,7 @@ export const api = {
     update: (id, body) => request(`/products/${id}`, { method: 'PUT', body: JSON.stringify(body) }),
     delete: (id) => request(`/products/${id}`, { method: 'DELETE' }),
   },
+
   customers: {
     list: () => request('/customers'),
     get: (id) => request(`/customers/${id}`),
@@ -73,6 +88,7 @@ export const api = {
     update: (id, body) => request(`/customers/${id}`, { method: 'PUT', body: JSON.stringify(body) }),
     delete: (id) => request(`/customers/${id}`, { method: 'DELETE' }),
   },
+
   orders: {
     list: () => request('/orders'),
     get: (id) => request(`/orders/${id}`),
@@ -82,19 +98,5 @@ export const api = {
       request(`/orders/${id}/status?status=${encodeURIComponent(status)}`, { method: 'PUT' }),
     cancel: (id) => request(`/orders/${id}/cancel`, { method: 'PUT' }),
     delete: (id) => request(`/orders/${id}`, { method: 'DELETE' }),
-<<<<<<< Updated upstream
   },
-  login: async (username, password) => {
-    setCredentials(username, password)
-
-    try {
-      await request('/sellers')
-      return true
-    } catch (error) {
-      clearCredentials()
-      throw new Error('Invalid username or password.')
-    }
-=======
->>>>>>> Stashed changes
-  }
 }

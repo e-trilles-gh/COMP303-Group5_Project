@@ -15,11 +15,7 @@ export default defineConfig(({ mode }) => {
       port: 5173,
       proxy: {
         '/api': {
-<<<<<<< Updated upstream
           target: env.VITE_GATEWAY_URL || 'http://192.168.214.10:8084',
-=======
-          target: 'http://192.168.214.10:8084',
->>>>>>> Stashed changes
           changeOrigin: true,
         },
       },

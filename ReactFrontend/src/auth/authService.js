@@ -4,7 +4,7 @@ export async function loginUser(username, password) {
   const credentials = btoa(`${username}:${password}`)
 
   const response = await fetch(`${API_BASE}/sellers`, {
-    methon: 'GET',
+    method: 'GET',
     headers: {
       Authorization: `Basic ${credentials}`,
     },
