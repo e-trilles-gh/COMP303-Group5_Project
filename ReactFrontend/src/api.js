@@ -11,10 +11,18 @@ export function clearCredentials() {
 }
 
 async function request(path, options = {}) {
+  const credentials = sessionStorage.getItem('marketplaceCredentials')
+
   const response = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers: {
+<<<<<<< Updated upstream
       ...(authHeader ? { Authorization: authHeader } : {}),
+=======
+      ...(credentials
+        ? { Authorization: `Basic ${credentials}` }
+        : {}),
+>>>>>>> Stashed changes
       ...(options.body ? { 'Content-Type': 'application/json' } : {}),
       ...options.headers,
     },
@@ -22,16 +30,22 @@ async function request(path, options = {}) {
 
   if (!response.ok) {
     let message = `Request failed (${response.status})`
+    const error = new Error(message)
+    error.status = response.status
+
     try {
       const body = await response.json()
       message = body.message || body.error || body.detail || message
     } catch {
-      // The gateway or service may return an empty or non-JSON error body.
+      // Ignore empty or non-JSON responses.
     }
-    throw new Error(message)
+
+    error.message = message
+    throw error
   }
 
   if (response.status === 204) return null
+
   const text = await response.text()
   return text ? JSON.parse(text) : null
 }
@@ -68,6 +82,7 @@ export const api = {
       request(`/orders/${id}/status?status=${encodeURIComponent(status)}`, { method: 'PUT' }),
     cancel: (id) => request(`/orders/${id}/cancel`, { method: 'PUT' }),
     delete: (id) => request(`/orders/${id}`, { method: 'DELETE' }),
+<<<<<<< Updated upstream
   },
   login: async (username, password) => {
     setCredentials(username, password)
@@ -79,5 +94,7 @@ export const api = {
       clearCredentials()
       throw new Error('Invalid username or password.')
     }
+=======
+>>>>>>> Stashed changes
   }
 }
