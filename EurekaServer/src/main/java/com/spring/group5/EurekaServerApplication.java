@@ -18,7 +18,7 @@ public class EurekaServerApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(EurekaServerApplication.class, args);
-		System.out.println("1Eureka server started.\nConnect: localhost:8761");
+		System.out.println("Eureka server started.\nConnect: localhost:8761");
 	}
 
 }

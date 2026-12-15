@@ -11,7 +11,7 @@ public class Microservice2Application {
 
     public static void main(String[] args) {
         SpringApplication.run(Microservice2Application.class, args);
-        System.out.println("1Microservice2 started.");
+        System.out.println("Microservice2 started.");
     }
 
     @Bean
