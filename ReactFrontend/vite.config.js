@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
       port: 5173,
       proxy: {
         '/api': {
-          target: env.VITE_GATEWAY_URL || 'http://localhost:8084',
+          target: env.VITE_GATEWAY_URL || 'http://192.168.214.10:8084',
           changeOrigin: true,
         },
       },

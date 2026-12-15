@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { api } from './api'
+import { api, clearCredentials } from './api'
+import Login from './Login'
 import './App.css'
 
 const emptySeller = {
@@ -68,6 +69,30 @@ function App() {
   const [sellerFilter, setSellerFilter] = useState('All')
   const [orderCustomerFilter, setOrderCustomerFilter] = useState('All')
 
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [loginError, setLoginError] = useState('')
+
+  const handleLogin = async (username, password) => {
+    try {
+      await api.login(username, password)
+      setLoginError('')
+      setIsAuthenticated(true)
+    } catch (error) {
+      setLoginError(error.message)
+    }
+  }
+
+  const handleLogout = () => {
+    clearCredentials()
+    setIsAuthenticated(false)
+    setLoginError('')
+    setSellers([])
+    setProducts([])
+    setCustomers([])
+    setOrders([])
+    setActivePage('dashboard')
+  }
+
   const showNotice = useCallback((type, message) => {
     setNotice({ type, message })
   }, [])
@@ -93,9 +118,10 @@ function App() {
   }, [showNotice])
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- Initial gateway data synchronization.
-    loadData()
-  }, [loadData])
+    if (isAuthenticated) {
+      loadData()
+    }
+  }, [isAuthenticated, loadData])
 
   const navigate = (page) => {
     setActivePage(page)
@@ -215,6 +241,9 @@ function App() {
     ['orders', 'Orders'],
   ]
 
+  if (!isAuthenticated) {
+    return <Login onLogin={handleLogin} error={loginError} />
+  }
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -251,6 +280,9 @@ function App() {
               + Add {activePage.slice(0, -1)}
             </button>
           )}
+          <button type="button" onClick={handleLogout}>
+            Logout
+          </button>
         </header>
 
         {notice && (

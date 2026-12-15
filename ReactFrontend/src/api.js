@@ -1,9 +1,20 @@
-const API_BASE = '/api'
+const API_BASE = 'http://192.168.214.10:8084/api'
+
+let authHeader = null
+
+export function setCredentials(username, password) {
+  authHeader = `Basic ${btoa(`${username}:${password}`)}`
+}
+
+export function clearCredentials() {
+  authHeader = null
+}
 
 async function request(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers: {
+      ...(authHeader ? { Authorization: authHeader } : {}),
       ...(options.body ? { 'Content-Type': 'application/json' } : {}),
       ...options.headers,
     },
@@ -58,4 +69,15 @@ export const api = {
     cancel: (id) => request(`/orders/${id}/cancel`, { method: 'PUT' }),
     delete: (id) => request(`/orders/${id}`, { method: 'DELETE' }),
   },
+  login: async (username, password) => {
+    setCredentials(username, password)
+
+    try {
+      await request('/sellers')
+      return true
+    } catch (error) {
+      clearCredentials()
+      throw new Error('Invalid username or password.')
+    }
+  }
 }
