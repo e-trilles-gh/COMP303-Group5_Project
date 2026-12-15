@@ -673,6 +673,7 @@ td small {
   }
 }
 
+<<<<<<< Updated upstream
 /* Login Page */
 
 .login-page {
@@ -785,10 +786,26 @@ td small {
   background: var(--blue);
   color: #fff;
   font-size: 14px;
+=======
+.auth-logout {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 20px;
+  background: var(--canvas);
+}
+
+.auth-logout button {
+  padding: 8px 15px;
+  border: 1px solid var(--blue);
+  border-radius: 8px;
+  background: var(--blue);
+  color: white;
+>>>>>>> Stashed changes
   font-weight: 700;
   cursor: pointer;
 }
 
+<<<<<<< Updated upstream
 .login-button:hover {
   background: var(--blue-dark);
 }
@@ -819,4 +836,8 @@ td small {
   .login-card {
     padding: 25px 20px;
   }
+=======
+.auth-logout button:hover {
+  background: var(--blue-dark);
+>>>>>>> Stashed changes
 }
