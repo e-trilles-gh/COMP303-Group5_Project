@@ -52,7 +52,7 @@ public class WebSecurityConfig {
                 .csrf(csrf -> csrf.disable())
 
                 .authorizeExchange(exchange -> exchange
-                        .pathMatchers("/", "/home", "/login", "/register").permitAll()
+                        .pathMatchers( "/login", "/register").permitAll()
                         .anyExchange().authenticated()
                 )
 

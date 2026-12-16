@@ -42,12 +42,12 @@ class CustomerServiceTest {
     void testGetAllCustomers() {
 
         Customer customer1 = createCustomer("101", "John", "Smith",
-                "john@email.com", "09123456789",
-                "Manila", "Manila", "Philippines");
+                "john@example.com", "333333333333",
+                "Maple", "Ontario", "Canada");
 
         Customer customer2 = createCustomer("102", "Mary", "Jane",
-                "mary@email.com", "09987654321",
-                "Quezon City", "Quezon City", "Philippines");
+                "mary@email.com", "444444444",
+                "Quebec City", "Quebec City", "Canada");
 
         List<Customer> customers = Arrays.asList(customer1, customer2);
 
